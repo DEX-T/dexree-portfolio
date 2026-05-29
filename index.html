@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dexree Eze Robert — Full-Stack Web Developer & Software Engineer. Laravel, Next.js, RESTful APIs. Open to remote roles.">
+<meta name="keywords" content="Laravel developer, Full-Stack developer, Web developer Nigeria, Remote developer, PHP developer, Next.js">
+<title>Dexree Eze Robert — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0c0e;
+  --surface: #111214;
+  --surface2: #17191c;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #eceae4;
+  --muted: #8a8780;
+  --accent: #c8f55a;
+  --accent2: #7de6c8;
+  --accent-dim: rgba(200,245,90,0.1);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 2.5rem;
+  background: rgba(11,12,14,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--muted); text-decoration: none; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: 13px; font-weight: 500;
+  color: var(--bg);
+  background: var(--accent);
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 2.5rem 5rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 0.5px solid var(--border);
+}
+.hero-grid-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 80%, black 30%, transparent 100%);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 12px;
+  color: var(--accent); border: 0.5px solid rgba(200,245,90,0.3);
+  padding: 5px 12px; border-radius: 20px;
+  margin-bottom: 1.75rem;
+  width: fit-content;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  max-width: 900px;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-block;
+  background: var(--accent); color: var(--bg);
+  font-weight: 600; font-size: 14px;
+  padding: 0.75rem 1.75rem; border-radius: 4px;
+  text-decoration: none; letter-spacing: 0.03em;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost {
+  display: inline-block;
+  border: 0.5px solid var(--border2); color: var(--text);
+  font-weight: 500; font-size: 14px;
+  padding: 0.75rem 1.75rem; border-radius: 4px;
+  text-decoration: none; letter-spacing: 0.03em;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--text); }
+.hero-meta {
+  position: absolute; right: 2.5rem; bottom: 5rem;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+}
+.hero-meta-item {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); letter-spacing: 0.05em;
+}
+.hero-meta-item span { color: var(--accent2); }
+
+/* SECTION LAYOUT */
+section {
+  padding: 6rem 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.section-tag {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-tag::before {
+  content: '';
+  display: block; width: 24px; height: 1px;
+  background: var(--accent);
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.25rem);
+  color: var(--text); line-height: 1.1; margin-bottom: 1rem;
+}
+.section-lead {
+  font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.8;
+}
+hr.divider {
+  border: none; border-top: 0.5px solid var(--border);
+  margin: 0 2.5rem;
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3.5rem;
+  align-items: start;
+}
+.about-body {
+  font-size: 1rem; color: var(--muted); line-height: 1.9;
+}
+.about-body p + p { margin-top: 1.2rem; }
+.about-body strong { color: var(--text); font-weight: 500; }
+.about-details { display: flex; flex-direction: column; gap: 0; }
+.about-detail-row {
+  display: flex; gap: 1rem; align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.about-detail-row:first-child { border-top: 0.5px solid var(--border); }
+.detail-label {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+  min-width: 110px; flex-shrink: 0;
+}
+.detail-value { font-size: 14px; color: var(--text); }
+.detail-value a { color: var(--accent2); text-decoration: none; }
+.detail-value a:hover { text-decoration: underline; }
+.availability-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--accent);
+  background: var(--accent-dim);
+  border: 0.5px solid rgba(200,245,90,0.25);
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* SKILLS */
+.skills-wrapper {
+  margin-top: 3.5rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.skill-group {
+  background: var(--surface);
+  padding: 1.75rem 2rem;
+  border: 0.5px solid var(--border);
+}
+.skill-group-title {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  font-size: 13px; font-weight: 400;
+  color: var(--muted);
+  border: 0.5px solid var(--border2);
+  padding: 5px 12px; border-radius: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.skill-tag:hover { color: var(--text); border-color: var(--border2); }
+.skill-tag.highlight {
+  color: var(--accent);
+  border-color: rgba(200,245,90,0.3);
+  background: var(--accent-dim);
+}
+
+/* EXPERIENCE */
+.experience-list { margin-top: 3.5rem; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  padding: 2.5rem 0;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+}
+.exp-item:first-child { border-top: 0.5px solid var(--border); }
+.exp-left { padding-top: 4px; }
+.exp-period {
+  font-family: var(--mono); font-size: 12px;
+  color: var(--muted); letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.exp-company {
+  font-size: 13px; color: var(--muted);
+}
+.exp-type {
+  display: inline-block; margin-top: 8px;
+  font-family: var(--mono); font-size: 10px;
+  color: var(--accent2); background: rgba(125,230,200,0.08);
+  border: 0.5px solid rgba(125,230,200,0.2);
+  padding: 2px 8px; border-radius: 3px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.exp-title {
+  font-family: var(--serif); font-size: 1.35rem;
+  color: var(--text); margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.exp-bullets li {
+  font-size: 14px; color: var(--muted); line-height: 1.7;
+  padding-left: 1.1rem; position: relative;
+}
+.exp-bullets li::before {
+  content: '→';
+  position: absolute; left: 0;
+  color: var(--accent); font-size: 12px;
+}
+.exp-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; }
+.exp-tech-tag {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); border: 0.5px solid var(--border);
+  padding: 3px 9px; border-radius: 3px;
+}
+
+/* PROJECTS */
+.projects-grid {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity: 0; transition: opacity 0.3s;
+}
+.project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.project-card:hover::before { opacity: 1; }
+.project-num {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+}
+.project-title {
+  font-family: var(--serif); font-size: 1.2rem;
+  color: var(--text); margin-bottom: 0.35rem; line-height: 1.25;
+}
+.project-client {
+  font-size: 12px; color: var(--accent2);
+  font-family: var(--mono); margin-bottom: 1rem;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.project-desc {
+  font-size: 13.5px; color: var(--muted); line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-tag {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--muted); border: 0.5px solid var(--border);
+  padding: 3px 8px; border-radius: 3px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.project-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 1.25rem;
+  font-size: 12px; font-weight: 500;
+  color: var(--accent); text-decoration: none;
+  border-bottom: 0.5px solid rgba(200,245,90,0.3);
+  padding-bottom: 1px;
+  transition: border-color 0.2s;
+}
+.project-link:hover { border-color: var(--accent); }
+.project-link svg { width: 12px; height: 12px; }
+
+/* WORK SAMPLES */
+.portfolio-grid {
+  margin-top: 3.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.portfolio-item {
+  background: var(--surface);
+  padding: 1.75rem;
+  border: 0.5px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.75rem;
+  transition: background 0.2s;
+}
+.portfolio-item:hover { background: var(--surface2); }
+.portfolio-item-name {
+  font-weight: 500; font-size: 14px; color: var(--text);
+}
+.portfolio-item-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.6;
+}
+.portfolio-item-link {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--accent2); text-decoration: none;
+  display: flex; align-items: center; gap: 5px;
+  margin-top: auto;
+}
+.portfolio-item-link:hover { text-decoration: underline; }
+
+/* CONTACT */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; margin-top: 3.5rem; align-items: start;
+}
+.contact-info { display: flex; flex-direction: column; gap: 2rem; }
+.contact-item { display: flex; flex-direction: column; gap: 4px; }
+.contact-label {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.contact-value {
+  font-size: 15px; color: var(--text);
+}
+.contact-value a { color: var(--accent2); text-decoration: none; }
+.contact-value a:hover { text-decoration: underline; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea {
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: 4px;
+  color: var(--text); font-family: var(--sans);
+  font-size: 14px; padding: 0.75rem 1rem;
+  outline: none; resize: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-color: rgba(200,245,90,0.5); }
+.form-group textarea { min-height: 120px; }
+.form-submit {
+  background: var(--accent); color: var(--bg);
+  font-family: var(--sans); font-weight: 600; font-size: 14px;
+  border: none; padding: 0.85rem 2rem;
+  border-radius: 4px; cursor: pointer; letter-spacing: 0.03em;
+  transition: opacity 0.2s; width: fit-content;
+}
+.form-submit:hover { opacity: 0.85; }
+.social-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.social-link {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); text-decoration: none;
+  border: 0.5px solid var(--border); padding: 6px 12px; border-radius: 4px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+.social-link:hover { color: var(--text); border-color: var(--border2); }
+
+/* FOOTER */
+footer {
+  border-top: 0.5px solid var(--border);
+  padding: 2rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); letter-spacing: 0.04em;
+}
+.footer-copy span { color: var(--accent); }
+.footer-back {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-back:hover { color: var(--text); }
+
+/* ANIMATIONS */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  #hero { padding: 0 1.25rem 4rem; }
+  section { padding: 4rem 1.25rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .exp-left { padding-top: 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .hero-meta { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">DER_DEV</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:robertdexree@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Available for remote roles
+  </div>
+  <h1 class="hero-name">
+    Dexree<br><em>Eze Robert</em>
+  </h1>
+  <p class="hero-desc">
+    Full-stack web developer with 5+ years building portals, platforms, and APIs for clients across Nigeria and beyond — entirely remote. I ship things that work.
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">View My Work</a>
+    <a href="mailto:robertdexree@gmail.com" class="btn-ghost">Get In Touch</a>
+  </div>
+  <div class="hero-meta">
+    <span class="hero-meta-item">Location: <span>Abuja, NG</span></span>
+    <span class="hero-meta-item">Timezone: <span>WAT (UTC+1)</span></span>
+    <span class="hero-meta-item">Stack: <span>Laravel · Next.js · REST</span></span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About</div>
+  <h2 class="section-title">I build web applications<br>that solve real problems.</h2>
+
+  <div class="about-grid fade-in">
+    <div class="about-body">
+      <p>I'm a <strong>versatile full-stack developer</strong> with 5+ years of experience designing, building, and deploying web applications for clients across Nigeria and beyond — entirely remote.</p>
+      <p>My work spans government procurement portals, political party systems, e-commerce platforms, job boards, and NGO websites. I translate real-world business problems into working digital solutions — from architecture to deployment.</p>
+      <p>Currently deepening expertise in <strong>AI/ML and intelligent automation</strong> — because the best solutions tomorrow will combine solid engineering with smart automation.</p>
+      <p>Proficient in <strong>Laravel, HTML/CSS, WordPress, and Next.js</strong>, with a strong command of RESTful API design, admin dashboards, and CRUD systems. I work well with design, product, and business teams.</p>
+    </div>
+
+    <div class="about-details">
+      <div class="about-detail-row">
+        <span class="detail-label">Location</span>
+        <span class="detail-value">Abuja, FCT, Nigeria</span>
+      </div>
+      <div class="about-detail-row">
+        <span class="detail-label">Email</span>
+        <span class="detail-value"><a href="mailto:robertdexree@gmail.com">robertdexree@gmail.com</a></span>
+      </div>
+      <div class="about-detail-row">
+        <span class="detail-label">Phone</span>
+        <span class="detail-value"><a href="tel:+2347031219662">+234 703 121 9662</a></span>
+      </div>
+      <div class="about-detail-row">
+        <span class="detail-label">Timezone</span>
+        <span class="detail-value">WAT (UTC+1) — flexible for EU &amp; US</span>
+      </div>
+      <div class="about-detail-row">
+        <span class="detail-label">LinkedIn</span>
+        <span class="detail-value"><a href="https://www.linkedin.com/in/dexree-eze-robert-41a595256/" target="_blank" rel="noopener">linkedin.com/in/dexree-eze-robert</a></span>
+      </div>
+      <div class="about-detail-row">
+        <span class="detail-label">Availability</span>
+        <span class="detail-value">
+          <span class="availability-badge">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;"></span>
+            Open to work
+          </span>
+        </span>
+      </div>
+      <div class="about-detail-row">
+        <span class="detail-label">Open to</span>
+        <span class="detail-value">Full-time remote · Contracts · Freelance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Expertise</div>
+  <h2 class="section-title">Technologies &amp;<br>Capabilities</h2>
+
+  <div class="skills-wrapper fade-in">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages &amp; Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Laravel</span>
+        <span class="skill-tag highlight">PHP</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Back-End &amp; APIs</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">RESTful API Design</span>
+        <span class="skill-tag">MVC Architecture</span>
+        <span class="skill-tag">CRUD Operations</span>
+        <span class="skill-tag">Laravel Blade</span>
+        <span class="skill-tag">Admin Dashboards</span>
+        <span class="skill-tag">Database Design</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CMS &amp; Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">WordPress</span>
+        <span class="skill-tag">Elementor</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">UI/UX Principles</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Other &amp; Exploring</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SEO</span>
+        <span class="skill-tag">Website Migrations</span>
+        <span class="skill-tag">Tech Support</span>
+        <span class="skill-tag">Desktop Support</span>
+        <span class="skill-tag highlight">AI / ML (Learning)</span>
+        <span class="skill-tag">LLM Integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Experience</div>
+  <h2 class="section-title">Professional<br>History</h2>
+
+  <div class="experience-list">
+
+    <div class="exp-item fade-in">
+      <div class="exp-left">
+        <div class="exp-period">2024 – Present</div>
+        <div class="exp-company">Hannies Cosmetics</div>
+        <div class="exp-type">Remote</div>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-title">eCommerce Web Developer &amp; Web Manager</h3>
+        <ul class="exp-bullets">
+          <li>Built and maintain a scalable e-commerce web platform from the ground up using industry best practices for modular, maintainable codebases</li>
+          <li>Implemented responsive web design and performance optimization strategies, improving site speed and user engagement</li>
+          <li>Drove organic search growth through on-page and technical SEO implementation</li>
+          <li>Sole developer and technical decision-maker — full ownership of codebase and infrastructure</li>
+        </ul>
+        <div class="exp-tech">
+          <span class="exp-tech-tag">Laravel</span>
+          <span class="exp-tech-tag">PHP</span>
+          <span class="exp-tech-tag">SEO</span>
+          <span class="exp-tech-tag">eCommerce</span>
+          <span class="exp-tech-tag">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-left">
+        <div class="exp-period">2026</div>
+        <div class="exp-company">LeilaniHaircare</div>
+        <div class="exp-type">Remote</div>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-title">eCommerce Web Developer</h3>
+        <ul class="exp-bullets">
+          <li>Designed and developed the full e-commerce web presence with a focus on user experience, brand alignment, and mobile-first responsive layouts</li>
+          <li>Delivered a polished storefront that reflects the brand's identity and converts visitors into customers</li>
+        </ul>
+        <div class="exp-tech">
+          <span class="exp-tech-tag">eCommerce</span>
+          <span class="exp-tech-tag">UI/UX</span>
+          <span class="exp-tech-tag">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-left">
+        <div class="exp-period">2026</div>
+        <div class="exp-company">HercapitalAfrica (NGO)</div>
+        <div class="exp-type">Remote</div>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-title">Web Developer</h3>
+        <ul class="exp-bullets">
+          <li>Planned, developed, and maintained the organization's full website, ensuring reliable uptime and professional web presence for an NGO operating across African markets</li>
+          <li>Handled troubleshooting, content updates, and ongoing platform improvements</li>
+        </ul>
+        <div class="exp-tech">
+          <span class="exp-tech-tag">WordPress</span>
+          <span class="exp-tech-tag">Web Maintenance</span>
+          <span class="exp-tech-tag">Content Management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-left">
+        <div class="exp-period">2023</div>
+        <div class="exp-company">Thetechstor, Lagos</div>
+        <div class="exp-type">Remote</div>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-title">eCommerce Web Developer &amp; Web Manager</h3>
+        <ul class="exp-bullets">
+          <li>Built maintainable codebases using industry best practices to facilitate future updates with minimal effort</li>
+          <li>Conducted usability testing and incorporated feedback for continuous improvement of user interfaces</li>
+          <li>Enhanced UX through responsive web design and website performance optimization</li>
+        </ul>
+        <div class="exp-tech">
+          <span class="exp-tech-tag">Laravel</span>
+          <span class="exp-tech-tag">Responsive Design</span>
+          <span class="exp-tech-tag">UX</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-left">
+        <div class="exp-period">2022</div>
+        <div class="exp-company">Tracking2u, Abuja</div>
+        <div class="exp-type">Remote</div>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-title">Web Developer &amp; SEO Manager</h3>
+        <ul class="exp-bullets">
+          <li>Managed both front-end and back-end of the company website</li>
+          <li>Diagnosed and resolved website issues including broken links, errors, and formatting problems</li>
+          <li>Delivered SEO strategy and content management to drive organic traffic growth</li>
+        </ul>
+        <div class="exp-tech">
+          <span class="exp-tech-tag">PHP</span>
+          <span class="exp-tech-tag">SEO</span>
+          <span class="exp-tech-tag">Tech Support</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-left">
+        <div class="exp-period">2020</div>
+        <div class="exp-company">DANETS Tutor LMS, Abuja</div>
+        <div class="exp-type">Hybrid</div>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-title">Web Content Manager &amp; Tech Support</h3>
+        <ul class="exp-bullets">
+          <li>Managed front-end and back-end of company LMS website</li>
+          <li>Oversaw content distribution across online channels and social media platforms</li>
+          <li>Served as primary point of contact for support relating to owned solutions and products</li>
+        </ul>
+        <div class="exp-tech">
+          <span class="exp-tech-tag">CMS</span>
+          <span class="exp-tech-tag">Tech Support</span>
+          <span class="exp-tech-tag">Content Management</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Key Projects</div>
+  <h2 class="section-title">Flagship<br>Builds</h2>
+  <p class="section-lead">Selected projects that demonstrate full-stack capability across government, enterprise, and commercial contexts.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-num">01 / Government</div>
+      <h3 class="project-title">Political Party Registration Portal</h3>
+      <div class="project-client">Action Peoples Party</div>
+      <p class="project-desc">Full-featured party membership registration system with complete CRUD functionality, admin dashboard, and real-time reporting tools. Party officials use it to track and manage registration data across Nigeria.</p>
+      <div class="project-tags">
+        <span class="project-tag">Laravel</span>
+        <span class="project-tag">PHP</span>
+        <span class="project-tag">CRUD</span>
+        <span class="project-tag">Admin Dashboard</span>
+        <span class="project-tag">Analytics</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">02 / Platform</div>
+      <h3 class="project-title">Job Board Platform</h3>
+      <div class="project-client">GUPPA (Collaborative)</div>
+      <p class="project-desc">Co-developed a job listing and application platform. Led REST API development — built and documented all endpoints consumed by the Next.js front end. Also contributed to UI/UX screen designs.</p>
+      <div class="project-tags">
+        <span class="project-tag">Laravel</span>
+        <span class="project-tag">Next.js</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">UI/UX</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">03 / Government</div>
+      <h3 class="project-title">State eProcurement Portal</h3>
+      <div class="project-client">NSBPP — Nigerian State Body</div>
+      <p class="project-desc">Contributed to a government-level procurement management system for a Nigerian state body. Built features ensuring compliance with procurement process requirements and state-level data workflows.</p>
+      <div class="project-tags">
+        <span class="project-tag">Laravel</span>
+        <span class="project-tag">MVC</span>
+        <span class="project-tag">Data Workflows</span>
+        <span class="project-tag">Compliance</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WORK SAMPLES / PORTFOLIO -->
+<section id="work">
+  <div class="section-tag">Live Work</div>
+  <h2 class="section-title">Sites I've<br>Built &amp; Managed</h2>
+  <p class="section-lead">A selection of live websites built and maintained for clients across industries.</p>
+
+  <div class="portfolio-grid fade-in">
+    <div class="portfolio-item">
+      <div class="portfolio-item-name">Hannies Cosmetics</div>
+      <div class="portfolio-item-desc">eCommerce platform built and managed end-to-end — responsive design, performance optimization, and technical SEO. <em style="color:var(--accent2);font-size:12px;">2024 – Present · Remote</em></div>
+    <a href="https://hanniescosmetics.com.ng/" target="_blank" rel="noopener" class="portfolio-item-link">↗ Visit Site</a>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-item-name">LeilaniHaircare</div>
+      <div class="portfolio-item-desc">eCommerce web platform designed and developed with a focus on brand alignment, UX, and mobile-first responsive layouts. <em style="color:var(--accent2);font-size:12px;">2026 · Remote</em></div>
+    <a href="https://www.leilanihaircare.com.ng/" target="_blank" rel="noopener" class="portfolio-item-link">↗ Visit Site</a>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-item-name">HercapitalAfrica</div>
+      <div class="portfolio-item-desc">Full website planned, developed, and maintained for a pan-African NGO — including troubleshooting, updates, and content management. <em style="color:var(--accent2);font-size:12px;">2026 · Remote</em></div>
+        <a href="https://hercapitalafrica.com/" target="_blank" rel="noopener" class="portfolio-item-link">↗ Visit Site</a>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-item-name">Tracking2u</div>
+      <div class="portfolio-item-desc">Full-stack website management — front-end and back-end ownership, SEO, and resolving technical issues across the platform. <em style="color:var(--accent2);font-size:12px;">2022 · Remote</em></div>
+      <a href="https://tracking2u.com.ng/" target="_blank" rel="noopener" class="portfolio-item-link">↗ Visit Site</a>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-item-name">Crystal Legal Services</div>
+      <div class="portfolio-item-desc">Web content management and tech support for a learning management system — front-end, back-end, and multi-channel content distribution. <em style="color:var(--accent2);font-size:12px;">2025 · Remote</em></div>
+     <a href="https://crystallegalservices.com.ng/" target="_blank" rel="noopener" class="portfolio-item-link">↗ Visit Site</a>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-item-name">Chidi Jude Dimgba & Co</div>
+      <div class="portfolio-item-desc">Web content management and tech support for a learning management system — front-end, back-end, and multi-channel content distribution. <em style="color:var(--accent2);font-size:12px;">2025 · Remote</em></div>
+    <a href="https://chidijudedimgba.com.ng/" target="_blank" rel="noopener" class="portfolio-item-link">↗ Visit Site</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-title">Let's Build<br>Something.</h2>
+  <p class="section-lead">Open to full-time remote roles, contracts, and freelance engagements. If you have a project or position that fits, let's talk.</p>
+
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:robertdexree@gmail.com">robertdexree@gmail.com</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Phone / WhatsApp</span>
+        <span class="contact-value"><a href="https://wa.me/2347031219662" target="_blank" rel="noopener">+234 703 121 9662</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value"><a href="https://www.linkedin.com/in/dexree-eze-robert-41a595256/" target="_blank" rel="noopener">Dexree Eze Robert</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Location</span>
+        <span class="contact-value">Abuja, FCT, Nigeria</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Timezone</span>
+        <span class="contact-value">WAT (UTC+1) — flexible for EU &amp; US overlap</span>
+      </div>
+      <div>
+        <span class="contact-label" style="display:block;margin-bottom:10px;">Social</span>
+        <div class="social-links">
+          <a href="https://x.com/dexreerobert" target="_blank" rel="noopener" class="social-link">Twitter / X</a>
+          <a href="https://instagram.com/dexreeezerobert" target="_blank" rel="noopener" class="social-link">Instagram</a>
+          <a href="https://www.facebook.com/dexree.ezerobert" target="_blank" rel="noopener" class="social-link">Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Job opportunity / Project / Other">
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me about what you're working on..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+      <p id="form-status" style="font-size:13px;color:var(--accent);display:none;margin-top:8px;">Message sent — I'll get back to you soon.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 <span>Dexree Eze Robert</span> — Full-Stack Web Developer</span>
+  <a href="#hero" class="footer-back">↑ Back to top</a>
+</footer>
+
+<script>
+// Intersection observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Contact form (mailto fallback)
+function handleSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const subject = document.getElementById('subject').value || 'Portfolio Contact';
+  const message = document.getElementById('message').value;
+  const mailto = `mailto:robertdexree@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('From: ' + name + ' <' + email + '>\n\n' + message)}`;
+  window.location.href = mailto;
+  document.getElementById('form-status').style.display = 'block';
+  e.target.reset();
+}
+
+// Typewriter effect for hero
+const roles = ['Full-Stack Developer', 'Laravel Engineer', 'API Builder', 'Remote-First Developer'];
+let roleIndex = 0, charIndex = 0, deleting = false;
+const heroSub = document.createElement('span');
+heroSub.style.cssText = 'font-family:var(--mono);font-size:13px;color:var(--accent2);letter-spacing:0.05em;display:block;margin-bottom:1rem;min-height:20px;';
+const heroName = document.querySelector('.hero-badge');
+heroName.parentNode.insertBefore(heroSub, heroName.nextSibling.nextSibling);
+
+function type() {
+  const role = roles[roleIndex];
+  if (!deleting) {
+    heroSub.textContent = '> ' + role.slice(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === role.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    heroSub.textContent = '> ' + role.slice(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; }
+  }
+  setTimeout(type, deleting ? 40 : 75);
+}
+type();
+</script>
+</body>
+</html>
